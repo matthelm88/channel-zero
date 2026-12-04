@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Channel Zero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: Channel Zero, a TV you leave on, in Paolo's Seventies Marquee look (matches Studio Hub)
+   IDEA a 70s cinema marquee showing a nonstop program: stacked stripes, feature blocks
+   PICTURE the live player in a walnut cabinet, mustard title card under it, guide of thumbnails beside
+   COLOUR walnut ground, cream ink, mustard, orange, rust, teal
+   TYPE Big Shoulders Display + Work Sans
+   LAYOUT laptop: screen two-thirds left, guide right; phone: title, screen, remote, guide */
+:root{color-scheme:dark;--bg:#241912;--panel:#2e2118;--panel2:#3a2a1f;--line:#5c4634;--ink:#F4E6CC;--dim:#CDB894;--red:#C4532D;--orange:#E07B2E;--amber:#E8A83A;--teal:#2F6E68;--brown:#7A3A22;--dark:#241912;--display:'Big Shoulders Display','Arial Narrow',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font:16px/1.5 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1500px;margin:0 auto;padding-block:16px 40px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}
+.sign{position:relative;background:var(--red);border-radius:18px;padding:14px 30px 12px;box-shadow:0 6px 0 var(--brown),0 10px 30px #0006}
+.sign::before{content:"";position:absolute;inset:6px;border:5px dotted #ffdf9a;border-radius:13px;filter:drop-shadow(0 0 4px #ffcf6a);pointer-events:none}
+h1{position:relative;font-family:var(--display);font-weight:900;font-size:clamp(40px,5.4vw,68px);line-height:.9;letter-spacing:.02em;text-transform:uppercase;margin:0;color:var(--ink);text-shadow:0 3px 0 var(--brown)}
+h1 .zero{color:var(--amber)}
+.tag{position:relative;margin:4px 0 0;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:#ffe9c2}
+.stripes{display:grid;gap:4px;margin:-4px 0 18px}
+.stripes i{display:block;height:7px;border-radius:4px}
+.stripes i:nth-child(1){background:var(--amber)}.stripes i:nth-child(2){background:var(--orange)}.stripes i:nth-child(3){background:var(--red)}.stripes i:nth-child(4){background:var(--brown)}
+.onair{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--orange);color:var(--orange);font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 12px;border-radius:999px;font-size:17px}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.onair.off{border-color:var(--line);color:var(--dim)}
+.onair.off i{background:var(--dim);box-shadow:none}
+.acct{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct span{color:var(--dim);font-size:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,2.3fr) minmax(320px,1fr);align-items:start}}
+.set{background:linear-gradient(#4a3324,#2e2118);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:inset 0 1px 0 #ffffff14}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.screen iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(16px,4vw,44px);background:linear-gradient(180deg,var(--teal),#1d4844)}
+.over h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,48px);line-height:.98;margin:0}
+.over p{margin:0;color:var(--ink);opacity:.85;max-width:60ch}
+.chip{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 15px 'Work Sans',sans-serif;cursor:pointer;box-shadow:0 4px 16px #0008}
+.third{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;padding:12px 14px;background:var(--amber);color:var(--dark);border-radius:14px}
+.led{font-family:var(--display);font-weight:900;color:var(--amber);font-size:clamp(26px,3vw,38px);line-height:1;background:var(--dark);padding:8px 12px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.now b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1.05;overflow-wrap:anywhere}
+.now span{display:block;color:#4a2e1c;font-size:15px;font-weight:500}
+.now a{color:var(--dark);font-weight:600}
+.remote{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Work Sans',sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{border-color:#4a4f5c}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.item:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn.big{background:var(--orange);border-color:var(--orange);color:var(--dark)}
+.btn.big:hover{background:var(--amber);border-color:var(--amber)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.remote .sp{flex:1}
+.keys{color:var(--dim);font-size:13px;margin:8px 0 0}
+.guide{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:980px){.guide{position:sticky;top:16px;height:calc(100svh - 32px)}}
+.guide h3{margin:-14px -14px 0;padding:12px 16px;background:var(--teal);border-radius:22px 22px 0 0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.guide h3 small{font-family:'Work Sans',sans-serif;text-transform:none;font-size:14px;color:var(--ink);font-weight:500}
+input,select{font:16px 'Work Sans',sans-serif;color:var(--ink);background:#1b130d;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+.list{overflow:auto;min-height:160px;max-height:70svh;margin:0 -6px;padding:0 6px}
+@media(min-width:980px){.list{max-height:none;flex:1}}
+.sec{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:18px;color:var(--amber);margin:14px 4px 6px}
+.item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;padding:6px;border-radius:10px;cursor:pointer;border:1px solid transparent;align-items:start}
+.item:hover{background:var(--panel2)}
+.item.cur{background:#5a2a17;border-color:var(--orange)}
+.item.seen{opacity:.5}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb em{position:absolute;left:4px;top:4px;background:var(--amber);color:var(--dark);font:600 11px 'Work Sans',sans-serif;font-style:normal;padding:1px 6px;border-radius:4px}
+.meta b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.25;font-weight:600}
+.meta span{display:block;color:var(--dim);font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emptyg{color:var(--dim);font-size:15px;padding:8px 2px}
+.status{font-size:14px;color:var(--amber);min-height:1.3em;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.opts{display:grid;gap:12px;margin-top:8px;max-height:46svh;overflow:auto;padding-right:4px}
+.opts label{display:grid;gap:5px;font-size:14px;color:var(--dim)}
+.opts .row2{display:flex;flex-wrap:wrap;gap:8px}
+.hid{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+@media(max-width:600px){.remote .btn{flex:1 1 30%;padding:0 8px}.remote .sp{display:none}.item{grid-template-columns:112px minmax(0,1fr)}.acct{margin-left:0}}
+.set:fullscreen{padding:0;border:0;border-radius:0;background:#000;display:flex}
+.set:fullscreen .screen{aspect-ratio:auto;flex:1;border-radius:0}
+.set:fullscreen .third,.set:fullscreen .remote,.set:fullscreen .keys{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chips button{flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px 'Work Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--amber);border-color:var(--amber);color:var(--dark)}
+.thumb .dur{position:absolute;right:4px;bottom:4px;background:#000c;color:#fff;font-size:11px;font-weight:600;padding:1px 5px;border-radius:4px}
+.thumb .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--orange)}
+.grp{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.grp summary{min-height:32px;font-weight:600;color:var(--ink)}
+.checks{display:grid;gap:4px;max-height:240px;overflow:auto;margin:6px 0}
+.checks label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}
+.checks input{width:18px;height:18px;accent-color:var(--orange)}
+.now select{width:auto;font-size:14px;padding:4px 8px;margin-top:6px;background:#0002;color:var(--dark);border-color:#0003}
+.sync{font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="sign"><h1>Channel <span class="zero">Zero</span></h1><p class="tag">Your subscriptions · Nothing else</p></div>
+    <span class="onair off" id="onair"><i></i><span id="onairT">Off air</span></span>
+    <div class="acct"><span id="acctT"></span><button class="btn small big" id="bLogin" hidden>Log in with Google</button></div>
+  </header>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="grid">
+    <section>
+      <div class="set" id="set">
+        <div class="screen">
+          <div id="yt"></div>
+          <div class="over" id="ov">
+            <h2 id="ovH">Tuning in…</h2>
+            <p id="ovP"></p>
+            <div><button class="btn big" id="ovB" hidden>Log in with Google</button></div>
+          </div>
+          <button class="chip" id="sound" hidden>Tap for sound</button>
+        </div>
+        <div class="third">
+          <div class="led" id="led">--:--</div>
+          <div class="now"><b id="nowT">Nothing playing</b><span id="nowS"></span><select id="toGroup" hidden aria-label="Add this channel to a group"></select></div>
+        </div>
+        <div class="remote">
+          <button class="btn" id="bBack" title="Previous video (←)">◀ Back</button>
+          <button class="btn big" id="bNext" title="Next video (→)">Next ▶</button>
+          <button class="btn" id="bPlay" title="Pause / play (space)">Pause</button>
+          <span class="sp"></span>
+          <button class="btn ghost" id="bMute" title="Sound (m)">Sound on</button>
+          <button class="btn ghost" id="bFull" title="Full screen (f)">Full screen</button>
+        </div>
+        <p class="keys">Keys: → next · ← back · space pause · m sound · f full screen</p>
+      </div>
+    </section>
+
+    <aside class="guide">
+      <h3>Guide <small id="count"></small></h3>
+      <div class="chips" id="chips"></div>
+      <input type="search" id="q" placeholder="Search new videos and your history" aria-label="Search videos">
+      <p class="status" id="status"></p>
+      <div class="list" id="list"></div>
+      <details id="setup">
+        <summary>Settings</summary>
+        <div class="opts">
+          <label>Order
+            <select id="order"><option value="newest">Newest first</option><option value="shuffle">Shuffle</option></select>
+          </label>
+          <label>Skip videos longer than
+            <select id="maxMin"><option value="0">No limit</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select>
+          </label>
+          <label>Play each video
+            <select id="glimpse"><option value="0">All the way through</option><option value="1">First 1 minute, then next</option><option value="2">First 2 minutes</option><option value="3">First 3 minutes</option><option value="5">First 5 minutes</option></select>
+          </label>
+          <label>Show videos uploaded in the last
+            <select id="days"><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option></select>
+          </label>
+          <label>Newest videos to check per channel
+            <select id="perCh"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select>
+          </label>
+          <div class="row2">
+            <button class="btn small" id="bRefresh">Refresh videos now</button>
+            <button class="btn small" id="bSubs">Reload my subscriptions</button>
+          </div>
+
+          <div class="sec" style="margin:6px 0 0">Channel groups</div>
+          <div class="row2"><input id="gName" placeholder="New group, e.g. AI or Music gear" style="flex:1;min-width:10em"><button class="btn small" id="gAdd">Add group</button></div>
+          <div id="groups"></div>
+
+          <div class="sec" style="margin:6px 0 0">Clean up subscriptions</div>
+          <p class="sync">Tick channels to unsubscribe from them on YouTube. To follow one again, subscribe on YouTube.</p>
+          <div class="row2"><select id="cGroup" style="flex:1;min-width:9em" aria-label="Show channels from"></select><input type="search" id="cq" placeholder="Find a channel" style="flex:1;min-width:9em"></div>
+          <div class="checks" id="clean"></div>
+          <button class="btn small" id="bUnsub" disabled>Unsubscribe from selected</button>
+
+          <div class="sec" style="margin:6px 0 0">Sync between devices</div>
+          <p class="sync" id="syncT">Your watch history and spots in videos sync through your Google account while you're logged in.</p>
+          <div class="row2"><button class="btn small" id="bSync">Sync now</button></div>
+
+          <div id="hidWrap"></div>
+
+          <div class="sec" style="margin:6px 0 0">Setup</div>
+          <label>Google OAuth client ID
+            <input id="cid" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
+          </label>
+          <label>YouTube API key (optional: keeps the list updating without logging in again)
+            <input id="key" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          </label>
+          <button class="btn small ghost" id="bReset">Reset this device</button>
+        </div>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+/* Filled in when deployed so every device only needs "Log in". Both values are public by design;
+   restrict the API key to this site's address in Google Cloud. */
+const CONFIG = {clientId: '', apiKey: ''};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem('stv_' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('stv_' + k, JSON.stringify(v)); } catch(e){} }
+};
+let settings = Object.assign({clientId: '', apiKey: '', days: 14, glimpse: 0, perCh: 5, order: 'newest', maxMin: 0, group: 'all'}, LS.get('settings', {}));
+if (!settings.clientId) settings.clientId = CONFIG.clientId;
+if (!settings.apiKey) settings.apiKey = CONFIG.apiKey;
+let subs = LS.get('subs', []), subsAt = LS.get('subsAt', 0);
+let feed = LS.get('feed', []), lastRefresh = LS.get('last', 0);
+let token = LS.get('token', null);
+/* Synced state: seen {id: time}, pos {id: {t,d,at,title,ch,chId}}, hist [{id,title,ch,chId,pAt}],
+   hidden {chId: {v, at}}, groups [{id,name,ch:[]}] with gAt */
+let S = Object.assign({seen: {}, pos: {}, hist: [], hidden: {}, groups: [], gAt: 0}, LS.get('state', {}));
+if (!S.groups.length && !S.gAt) S.groups = [{id: 'g-ai', name: 'AI', ch: []}, {id: 'g-film', name: 'Filmmaking', ch: []}, {id: 'g-music', name: 'Music', ch: []}];
+let current = null, back = [], player = null, ytReady = false, busy = false, tokenClient = null;
+let muted = true, paused = false, glimpseT = 0, errRun = 0, lastVisit = LS.get('visit', 0);
+let syncFile = LS.get('syncFile', null), syncTimer = null, syncing = false, lastSync = 0, syncNote = '';
+const shuffleKey = {};
+LS.set('visit', Date.now());
+
+const SCOPES = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/drive.appdata';
+let needConsent = false;
+const tokenOk = () => !!(token && token.exp > Date.now());
+const canRefresh = () => tokenOk() || !!settings.apiKey;
+const validVid = id => /^[\w-]{11}$/.test(id);
+const isHidden = chId => !!(S.hidden[chId] && S.hidden[chId].v);
+function status(t){ $('#status').textContent = t || ''; }
+function ago(ms){ const m = Math.round((Date.now() - ms) / 6e4); if (m < 60) return Math.max(m, 0) + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago'); const d = Math.round(h / 24); return d + (d === 1 ? ' day ago' : ' days ago'); }
+function hms(s){ s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+function isoDur(p){ const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(p || ''); return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0; }
+function saveState(syncDelay){ LS.set('state', S); if (syncDelay != null) queueSync(syncDelay); }
+
+/* ---------- Google login ---------- */
+function initAuth(){
+  if (tokenClient) return true;
+  if (!settings.clientId || !(window.google && google.accounts && google.accounts.oauth2)) return false;
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: settings.clientId, scope: SCOPES,
+    callback: r => {
+      if (r.error) { status('Login didn\'t finish: ' + r.error); return; }
+      token = {v: r.access_token, exp: Date.now() + (Number(r.expires_in || 3600) - 60) * 1000}; needConsent = false;
+      LS.set('token', token); renderAcct();
+      syncNow().finally(() => refreshAll(!subs.length || Date.now() - subsAt > 864e5));
+    }
+  });
+  return true;
+}
+function login(){
+  if (!settings.clientId) { $('#setup').open = true; $('#cid').focus(); status('Add your Google client ID in Settings first.'); return; }
+  if (!initAuth()) { status('Google sign-in is still loading. Try again in a second.'); return; }
+  tokenClient.requestAccessToken({prompt: subs.length && !needConsent ? '' : 'consent'});
+}
+const gsi = document.createElement('script');
+gsi.src = 'https://accounts.google.com/gsi/client'; gsi.async = true; gsi.onload = initAuth;
+gsi.onerror = () => status('Google sign-in couldn\'t load. Check your connection and reload.');
+document.head.appendChild(gsi);
+
+/* ---------- YouTube Data API ---------- */
+async function api(path, params, needUser, method){
+  const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
+  for (const k in params) u.searchParams.set(k, params[k]);
+  const headers = {};
+  if (tokenOk()) headers.Authorization = 'Bearer ' + token.v;
+  else if (!needUser && settings.apiKey) u.searchParams.set('key', settings.apiKey);
+  else throw {code: 'auth'};
+  const r = await fetch(u, {headers, method: method || 'GET'});
+  if (r.status === 401) { token = null; LS.set('token', null); renderAcct(); throw {code: 'auth'}; }
+  if (!r.ok) {
+    let m = '', why = '';
+    try { const j = await r.json(); m = j.error.message || ''; why = (j.error.errors && j.error.errors[0] && j.error.errors[0].reason) || ''; } catch(e){}
+    if (r.status === 403 && /insufficient|scope/i.test(why + ' ' + m)) { needConsent = true; renderAcct(); throw {code: 'scope', msg: m}; }
+    throw {code: r.status, msg: m};
+  }
+  return r.status === 204 ? null : r.json();
+}
+async function fetchSubs(){
+  const out = []; let page = '';
+  do {
+    const p = {part: 'snippet', mine: 'true', maxResults: 50, order: 'alphabetical'};
+    if (page) p.pageToken = page;
+    const d = await api('subscriptions', p, true);
+    for (const it of d.items || []) { const s = it.snippet || {}; const id = s.resourceId && s.resourceId.channelId; if (id) out.push({id, title: String(s.title || id), subId: String(it.id || '')}); }
+    page = d.nextPageToken || '';
+    status('Loading your subscriptions… ' + out.length);
+  } while (page);
+  subs = out; subsAt = Date.now(); LS.set('subs', subs); LS.set('subsAt', subsAt);
+}
+async function fetchChannel(c){
+  for (const pre of ['UULF', 'UU']) {
+    try {
+      const d = await api('playlistItems', {part: 'snippet,contentDetails', playlistId: pre + c.id.slice(2), maxResults: settings.perCh});
+      return (d.items || []).map(it => ({
+        id: it.contentDetails && it.contentDetails.videoId,
+        title: String((it.snippet && it.snippet.title) || ''),
+        ch: c.title, chId: c.id,
+        at: Date.parse((it.contentDetails && it.contentDetails.videoPublishedAt) || (it.snippet && it.snippet.publishedAt) || 0)
+      })).filter(v => v.id && validVid(v.id) && v.at && v.title !== 'Private video' && v.title !== 'Deleted video');
+    } catch(e) { if (e.code === 'auth' || e.code === 403) throw e; if (e.code !== 404) return []; }
+  }
+  return [];
+}
+async function fetchDetails(list){
+  const old = new Map(feed.map(v => [v.id, v]));
+  for (const v of list) { const o = old.get(v.id); if (o && o.dur != null) { v.dur = o.dur; v.live = o.live; } }
+  const need = list.filter(v => v.dur == null);
+  for (let i = 0; i < need.length; i += 50) {
+    const chunk = need.slice(i, i + 50);
+    try {
+      const d = await api('videos', {part: 'contentDetails,snippet', id: chunk.map(v => v.id).join(','), fields: 'items(id,contentDetails/duration,snippet/liveBroadcastContent)'});
+      const m = new Map((d.items || []).map(x => [x.id, x]));
+      for (const v of chunk) { const x = m.get(v.id); if (x) { v.dur = isoDur(x.contentDetails && x.contentDetails.duration); v.live = !!(x.snippet && x.snippet.liveBroadcastContent && x.snippet.liveBroadcastContent !== 'none'); } }
+    } catch(e) { if (e.code === 'auth') throw e; }
+  }
+}
+async function refreshAll(withSubs){
+  if (busy) return; busy = true; renderAcct(); renderOverlay();
+  try {
+    if (withSubs || !subs.length) {
+      if (!tokenOk()) { status('Log in with Google to load your subscriptions.'); return; }
+      await fetchSubs();
+    }
+    const list = subs.filter(c => !isHidden(c.id));
+    const cutoff = Date.now() - settings.days * 864e5;
+    const out = [], q = list.slice(); let done = 0;
+    const worker = async () => { while (q.length) { const c = q.shift(); const vs = await fetchChannel(c); for (const v of vs) if (v.at >= cutoff) out.push(v); done++; if (done % 10 === 0) status('Checking channels… ' + done + ' of ' + list.length); } };
+    await Promise.all(Array.from({length: 6}, worker));
+    status('Checking video lengths…');
+    await fetchDetails(out);
+    const known = new Set(feed.map(v => v.id));
+    out.sort((a, b) => b.at - a.at);
+    const fresh = feed.length ? out.filter(v => !known.has(v.id)).length : 0;
+    feed = out; LS.set('feed', feed);
+    lastRefresh = Date.now(); LS.set('last', lastRefresh);
+    status(fresh ? fresh + ' new video' + (fresh === 1 ? '' : 's') + ' added.' : '');
+    renderAll();
+    if (!current && ytReady) start();
+  } catch(e) {
+    if (e.code === 'auth') status('Login expired. Tap Log in to refresh the list; what\'s loaded keeps playing.');
+    else if (e.code === 403) status('YouTube refused the request' + (e.msg ? ': ' + e.msg : '.'));
+    else status('Couldn\'t refresh: ' + (e.msg || e.code || 'network error'));
+  } finally { busy = false; renderAcct(); renderOverlay(); }
+}
+
+/* ---------- Sync through Google Drive's private app folder ---------- */
+function prune(){
+  const cut = Date.now() - 120 * 864e5;
+  for (const k in S.seen) if (S.seen[k] < cut) delete S.seen[k];
+  const pk = Object.keys(S.pos).sort((a, b) => S.pos[b].at - S.pos[a].at);
+  for (const k of pk.slice(200)) delete S.pos[k];
+  S.hist = S.hist.slice(0, 300);
+}
+function merge(r){
+  if (!r || typeof r !== 'object') return;
+  for (const k in r.seen || {}) if (validVid(k)) S.seen[k] = Math.max(S.seen[k] || 0, +r.seen[k] || 0);
+  for (const k in r.pos || {}) { const p = r.pos[k]; if (validVid(k) && p && (!S.pos[k] || (+p.at || 0) > S.pos[k].at)) S.pos[k] = {t: +p.t || 0, d: +p.d || 0, at: +p.at || 0, title: String(p.title || ''), ch: String(p.ch || ''), chId: String(p.chId || '')}; }
+  for (const k in S.pos) if (S.seen[k] && S.seen[k] > S.pos[k].at) delete S.pos[k];
+  const hm = new Map(S.hist.map(h => [h.id, h]));
+  for (const h of r.hist || []) if (h && validVid(h.id) && (!hm.has(h.id) || (+h.pAt || 0) > hm.get(h.id).pAt)) hm.set(h.id, {id: h.id, title: String(h.title || ''), ch: String(h.ch || ''), chId: String(h.chId || ''), pAt: +h.pAt || 0});
+  S.hist = [...hm.values()].sort((a, b) => b.pAt - a.pAt);
+  for (const k in r.hidden || {}) { const h = r.hidden[k]; if (h && (!S.hidden[k] || (+h.at || 0) > S.hidden[k].at)) S.hidden[k] = {v: !!h.v, at: +h.at || 0}; }
+  if ((+r.gAt || 0) > S.gAt && Array.isArray(r.groups)) { S.groups = r.groups.filter(g => g && g.id).map(g => ({id: String(g.id), name: String(g.name || 'Group'), ch: Array.isArray(g.ch) ? g.ch.map(String) : []})); S.gAt = +r.gAt; }
+  prune();
+}
+async function drive(url, opts){
+  const r = await fetch(url, Object.assign({}, opts, {headers: Object.assign({Authorization: 'Bearer ' + token.v}, (opts && opts.headers) || {})}));
+  if (r.status === 401) { token = null; LS.set('token', null); renderAcct(); throw {code: 'auth'}; }
+  if (r.status === 403) throw {code: 'scope'};
+  if (r.status === 404) throw {code: 404};
+  if (!r.ok) throw {code: r.status};
+  return r;
+}
+async function syncNow(){
+  if (!tokenOk() || syncing) return; syncing = true; clearTimeout(syncTimer);
+  try {
+    if (!syncFile) {
+      const r = await drive('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=' + encodeURIComponent("name='subscription-tv.json'"));
+      const f = (await r.json()).files || [];
+      syncFile = f.length ? f[0].id : null;
+    }
+    if (syncFile) {
+      try { const r = await drive('https://www.googleapis.com/drive/v3/files/' + syncFile + '?alt=media'); merge(await r.json()); }
+      catch(e) { if (e.code === 404) syncFile = null; else if (e.code !== 400) throw e; }
+    }
+    prune(); saveState();
+    const body = JSON.stringify(S);
+    if (syncFile) await drive('https://www.googleapis.com/upload/drive/v3/files/' + syncFile + '?uploadType=media', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body});
+    else {
+      const b = 'stv' + Date.now();
+      const multi = '--' + b + '\r\nContent-Type: application/json\r\n\r\n' + JSON.stringify({name: 'subscription-tv.json', parents: ['appDataFolder']}) + '\r\n--' + b + '\r\nContent-Type: application/json\r\n\r\n' + body + '\r\n--' + b + '--';
+      const r = await drive('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {method: 'POST', headers: {'Content-Type': 'multipart/related; boundary=' + b}, body: multi});
+      syncFile = (await r.json()).id;
+    }
+    LS.set('syncFile', syncFile); lastSync = Date.now(); syncNote = '';
+    renderList(); renderChips();
+  } catch(e) {
+    syncNote = e.code === 'scope' ? 'scope' : e.code === 'auth' ? 'auth' : 'error';
+    if (e.code === 'scope') { needConsent = true; renderAcct(); }
+  } finally { syncing = false; renderSync(); }
+}
+function queueSync(ms){ clearTimeout(syncTimer); if (tokenOk()) syncTimer = setTimeout(syncNow, ms); }
+function renderSync(){
+  const t = !tokenOk() ? 'Sync is paused until you log in again. Everything is still saved on this device.'
+    : syncNote === 'scope' ? 'Sync needs permission for Google Drive app data. Log in again and allow it (and make sure the Drive API is turned on).'
+    : syncNote === 'error' ? 'The last sync didn\'t go through. It will try again.'
+    : lastSync ? 'Synced ' + ago(lastSync) + '. History and your spot in each video match across devices.'
+    : 'Your watch history and spot in each video sync through your Google account while you\'re logged in.';
+  $('#syncT').textContent = t;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { savePos(); if (tokenOk()) syncNow(); } else if (tokenOk()) syncNow(); });
+
+/* ---------- Playback ---------- */
+function groupSet(){ const g = S.groups.find(x => x.id === settings.group); return g ? new Set(g.ch) : null; }
+function playable(v, gs){ return !isHidden(v.chId) && !v.live && !(settings.maxMin && v.dur && v.dur > settings.maxMin * 60) && (!gs || gs.has(v.chId)); }
+function upNext(){
+  const gs = groupSet();
+  let l = feed.filter(v => playable(v, gs) && !S.seen[v.id] && (!current || v.id !== current.id));
+  if (settings.order === 'shuffle') { for (const v of l) if (shuffleKey[v.id] == null) shuffleKey[v.id] = Math.random(); l = l.slice().sort((a, b) => shuffleKey[a.id] - shuffleKey[b.id]); }
+  return l;
+}
+function inProgress(){
+  return Object.entries(S.pos).filter(([id, p]) => !S.seen[id] && p.t > 20 && (!p.d || p.t < p.d - 20) && (!current || id !== current.id) && !isHidden(p.chId))
+    .sort((a, b) => b[1].at - a[1].at).slice(0, 8).map(([id, p]) => ({id, title: p.title, ch: p.ch, chId: p.chId, t: p.t, d: p.d, at: p.at, resume: true}));
+}
+function playNext(){
+  let n = upNext()[0];
+  if (!n) { const gs = groupSet(); n = feed.filter(v => playable(v, gs) && (!current || v.id !== current.id)).sort((a, b) => (S.seen[a.id] || 0) - (S.seen[b.id] || 0))[0]; }
+  if (n) play(n, S.pos[n.id] ? S.pos[n.id].t : 0); else { current = null; renderNow(); renderOverlay(); }
+}
+function play(v, t, isBack){
+  if (current && !isBack) { back.push(current); if (back.length > 50) back.shift(); }
+  current = {id: v.id, title: v.title, ch: v.ch, chId: v.chId, at: v.at || 0, dur: v.dur};
+  glimpseT = 0;
+  const hm = S.hist.filter(h => h.id !== v.id); hm.unshift({id: v.id, title: v.title, ch: v.ch, chId: v.chId, pAt: Date.now()}); S.hist = hm.slice(0, 300);
+  saveState(30000);
+  if (ytReady) player.loadVideoById({videoId: v.id, startSeconds: Math.max(0, (t || 0) - 3)});
+  setAir(true); renderNow(); renderList(); renderOverlay();
+}
+function start(){
+  if (current) { renderOverlay(); return; }
+  const last = Object.entries(S.pos).filter(([id, p]) => !S.seen[id] && p.t > 5 && (!p.d || p.t < p.d - 10)).sort((a, b) => b[1].at - a[1].at)[0];
+  if (last && Date.now() - last[1].at < 3 * 864e5) { const [id, p] = last; const f = feed.find(x => x.id === id); play(f || {id, title: p.title, ch: p.ch, chId: p.chId, at: 0}, p.t); return; }
+  if (feed.length) playNext(); else renderOverlay();
+}
+function finish(v){ if (!v) return; S.seen[v.id] = Date.now(); delete S.pos[v.id]; saveState(8000); }
+function next(){ finish(current); playNext(); }
+function goBack(){ const p = back.pop(); if (p) play(p, S.pos[p.id] ? S.pos[p.id].t : 0, true); }
+function savePos(){
+  if (!ytReady || !current || !player.getCurrentTime) return;
+  const t = player.getCurrentTime(), d = player.getDuration() || 0;
+  if (t > 0) { S.pos[current.id] = {t, d, at: Date.now(), title: current.title, ch: current.ch, chId: current.chId}; saveState(); }
+}
+function setAir(on){ $('#onair').classList.toggle('off', !on); $('#onairT').textContent = on ? 'On air' : 'Off air'; }
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt', {width: '100%', height: '100%',
+    playerVars: {playsinline: 1, rel: 0, autoplay: 1, mute: 1, iv_load_policy: 3},
+    events: {
+      onReady: () => { ytReady = true; player.mute(); $('#sound').hidden = false; start(); },
+      onStateChange: e => {
+        if (e.data === 1) {
+          errRun = 0; paused = false; $('#bPlay').textContent = 'Pause'; renderOverlay();
+          const vd = player.getVideoData ? player.getVideoData() : null;
+          if (current && vd && vd.title && !current.title) { current.title = vd.title; current.ch = current.ch || vd.author || ''; renderNow(); }
+          if (LS.get('wantSound', false) && muted) trySound();
+        }
+        else if (e.data === 2) { paused = true; $('#bPlay').textContent = 'Play'; savePos(); }
+        else if (e.data === 0) next();
+      },
+      onError: () => { errRun++; if (errRun > 15) { status('Lots of videos in a row wouldn\'t play here. Press Next to try again.'); errRun = 0; return; } next(); }
+    }});
+};
+const yts = document.createElement('script'); yts.src = 'https://www.youtube.com/iframe_api';
+yts.onerror = () => status('The YouTube player couldn\'t load. Check your connection and reload.');
+document.head.appendChild(yts);
+
+function trySound(){
+  player.unMute(); player.setVolume(100);
+  setTimeout(() => { if (player.getPlayerState() === 2 || player.isMuted()) { player.mute(); player.playVideo(); setMuted(true); } else setMuted(false); }, 900);
+}
+function setMuted(m){ muted = m; $('#sound').hidden = !m; $('#bMute').textContent = m ? 'Sound on' : 'Mute'; }
+function sound(on){
+  if (!ytReady) return;
+  if (on) { player.unMute(); player.setVolume(100); } else player.mute();
+  setMuted(!on); LS.set('wantSound', on);
+}
+
+let tick = 0;
+setInterval(() => {
+  tick++;
+  if (ytReady && current && player.getPlayerState && player.getPlayerState() === 1) {
+    glimpseT++;
+    if (glimpseT % 5 === 0) savePos();
+    if (glimpseT % 60 === 0) queueSync(1000);
+    if (settings.glimpse > 0 && glimpseT >= settings.glimpse * 60) next();
+  }
+  const d = new Date(); $('#led').textContent = String(d.getHours() % 12 || 12).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  if (!busy && canRefresh() && subs.length && Date.now() - lastRefresh > 30 * 6e4) refreshAll(tokenOk() && Date.now() - subsAt > 864e5);
+  if (tick % 120 === 0 && tokenOk()) syncNow();
+  if (tick % 60 === 0) { renderAcct(); renderSync(); }
+}, 1000);
+
+/* ---------- Rendering ---------- */
+function renderAcct(){
+  const need = (!tokenOk() && (!settings.apiKey || !subs.length)) || needConsent;
+  $('#bLogin').hidden = !need;
+  $('#acctT').textContent = busy ? 'Updating…' : lastRefresh ? 'List updated ' + ago(lastRefresh) + (canRefresh() ? '' : ' · log in to update') : '';
+}
+function renderOverlay(){
+  const ov = $('#ov'), b = $('#ovB');
+  b.hidden = true;
+  if (!settings.clientId && !subs.length) { $('#ovH').textContent = 'One-time setup needed.'; $('#ovP').textContent = 'Add your Google client ID in Settings, then log in to bring in your subscriptions.'; ov.hidden = false; $('#setup').open = true; return; }
+  if (!subs.length) { $('#ovH').textContent = 'Log in once to bring in your subscriptions.'; $('#ovP').textContent = 'After that the channel plays the newest uploads from everyone you follow, and keeps itself updated.'; b.hidden = false; ov.hidden = false; return; }
+  if (!feed.length && !current) { $('#ovH').textContent = busy ? 'Tuning in…' : 'Nothing new in this window.'; $('#ovP').textContent = busy ? 'Checking ' + subs.length + ' channels for new uploads.' : 'Try a longer window in Settings, or refresh.'; ov.hidden = false; return; }
+  ov.hidden = !!current;
+  if (!current) { $('#ovH').textContent = 'Tuning in…'; $('#ovP').textContent = ''; }
+}
+function renderNow(){
+  const sel = $('#toGroup');
+  if (!current) { $('#nowT').textContent = 'Nothing playing'; $('#nowS').textContent = ''; sel.hidden = true; return; }
+  $('#nowT').textContent = current.title || 'Loading…';
+  const bits = [esc(current.ch)];
+  if (current.at) bits.push(esc(ago(current.at)));
+  if (current.dur) bits.push(esc(hms(current.dur)));
+  bits.push('<a href="https://www.youtube.com/watch?v=' + esc(current.id) + '" target="_blank" rel="noopener">Open on YouTube</a>');
+  if (current.chId) bits.push('<a href="#" id="hideCh">Hide this channel</a>');
+  if (current.chId && subs.some(c => c.id === current.chId)) bits.push('<a href="#" id="unsubCh">Unsubscribe</a>');
+  $('#nowS').innerHTML = bits.join(' · ');
+  if (S.groups.length && current.chId) {
+    sel.innerHTML = '<option value="">Add channel to a group…</option>' + S.groups.map(g => `<option value="${esc(g.id)}"${g.ch.includes(current.chId) ? ' disabled' : ''}>${esc(g.name)}${g.ch.includes(current.chId) ? ' (already in)' : ''}</option>`).join('');
+    sel.hidden = false;
+  } else sel.hidden = true;
+}
+function itemHTML(v, cls){
+  const isNew = lastVisit && v.at > lastVisit && !S.seen[v.id] && !v.resume;
+  const p = S.pos[v.id];
+  const dur = v.dur || (p && p.d) || 0;
+  const bar = p && p.d && !S.seen[v.id] ? `<span class="bar" style="width:${Math.min(100, Math.round(p.t / p.d * 100))}%"></span>` : '';
+  const sub = v.resume ? (p && p.d ? hms(p.d - p.t) + ' left' : 'In progress') : v.pAt ? 'Watched ' + ago(v.pAt) : ago(v.at);
+  return `<div class="item ${cls}" tabindex="0" data-id="${esc(v.id)}"><div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isNew ? '<em>New</em>' : ''}${dur ? `<span class="dur">${esc(hms(dur))}</span>` : ''}${bar}</div><div class="meta"><b>${esc(v.title || 'Untitled')}</b><span>${esc(v.ch)}</span><span>${esc(sub)}</span></div></div>`;
+}
+let lookup = new Map();
+function renderList(){
+  const q = $('#q').value.trim().toLowerCase();
+  const gs = groupSet();
+  const match = v => !q || (v.title || '').toLowerCase().includes(q) || (v.ch || '').toLowerCase().includes(q);
+  lookup = new Map();
+  const reg = l => { for (const v of l) if (!lookup.has(v.id)) lookup.set(v.id, v); return l; };
+  const cont = reg(inProgress().filter(v => match(v) && (!gs || gs.has(v.chId))));
+  const nxt = reg(upNext().filter(match));
+  const old = reg(feed.filter(v => S.seen[v.id] && playable(v, gs) && match(v) && (!current || v.id !== current.id)));
+  const inFeed = new Set(feed.map(v => v.id));
+  const past = q ? reg(S.hist.filter(h => !inFeed.has(h.id) && match(h) && (!current || h.id !== current.id))) : [];
+  $('#count').textContent = feed.length ? nxt.length + ' up next' : '';
+  let h = '';
+  if (current && match(current)) { reg([current]); h += '<div class="sec">Now playing</div>' + itemHTML(current, 'cur'); }
+  if (cont.length) h += '<div class="sec">Continue watching</div>' + cont.map(v => itemHTML(v, '')).join('');
+  h += '<div class="sec">Up next</div>' + (nxt.length ? nxt.slice(0, 400).map(v => itemHTML(v, '')).join('') : '<div class="emptyg">' + (q ? 'No new videos match.' : feed.length ? 'You\'re caught up. It replays the ones you saw longest ago.' : 'Your videos show up here.') + '</div>');
+  if (past.length) h += '<div class="sec">From your history</div>' + past.slice(0, 100).map(v => itemHTML(v, 'seen')).join('');
+  if (old.length) h += '<div class="sec">Already seen</div>' + old.slice(0, 200).map(v => itemHTML(v, 'seen')).join('');
+  $('#list').innerHTML = h;
+  renderHidden();
+}
+function renderChips(){
+  const gs = [{id: 'all', name: 'All'}].concat(S.groups.filter(g => g.ch.length));
+  if (!gs.some(g => g.id === settings.group)) settings.group = 'all';
+  $('#chips').hidden = gs.length < 2;
+  $('#chips').innerHTML = gs.map(g => `<button class="${g.id === settings.group ? 'on' : ''}" data-g="${esc(g.id)}">${esc(g.name)}</button>`).join('');
+}
+function renderGroups(){
+  $('#groups').innerHTML = S.groups.map(g => `<details class="grp" data-gid="${esc(g.id)}"><summary>${esc(g.name)} · ${g.ch.length} channel${g.ch.length === 1 ? '' : 's'}</summary><label style="margin:4px 0">Name<input class="gren" value="${esc(g.name)}" maxlength="40"></label><input type="search" class="gq" placeholder="Find a channel to add"><div class="checks"></div><button class="btn small ghost gdel">Delete group</button></details>`).join('');
+}
+function renderChecks(box){
+  const g = S.groups.find(x => x.id === box.dataset.gid); if (!g) return;
+  const q = box.querySelector('.gq').value.trim().toLowerCase();
+  const set = new Set(g.ch);
+  box.querySelector('.checks').innerHTML = subs.filter(c => !q || c.title.toLowerCase().includes(q)).map(c => `<label><input type="checkbox" data-ch="${esc(c.id)}"${set.has(c.id) ? ' checked' : ''}>${esc(c.title)}</label>`).join('') || '<span class="sync">No channels yet. Log in to load your subscriptions.</span>';
+}
+function renderHidden(){
+  const hs = subs.filter(c => isHidden(c.id));
+  $('#hidWrap').innerHTML = hs.length ? '<div class="sec" style="margin:0 0 6px">Hidden channels</div>' + hs.map(c => `<div class="hid"><span>${esc(c.title)}</span><button class="btn small ghost" data-unhide="${esc(c.id)}">Show again</button></div>`).join('') : '';
+}
+function renderAll(){ renderChips(); renderList(); renderNow(); renderOverlay(); renderAcct(); renderSync(); }
+
+/* ---------- Unsubscribe ---------- */
+const uSel = new Set();
+async function unsubscribe(ids){
+  if (!tokenOk()) { status('Log in with Google first, then try again.'); login(); return; }
+  let ok = 0, fail = 0, stop = false;
+  const wasCur = current && ids.includes(current.chId);
+  for (const chId of ids) {
+    const c = subs.find(x => x.id === chId); if (!c) continue;
+    status('Unsubscribing from ' + c.title + '…');
+    try {
+      let sid = c.subId;
+      if (!sid) { const d = await api('subscriptions', {part: 'id', mine: 'true', forChannelId: chId}, true); sid = d && d.items && d.items[0] && d.items[0].id; }
+      if (sid) await api('subscriptions', {id: sid}, true, 'DELETE');
+      subs = subs.filter(x => x.id !== chId); feed = feed.filter(v => v.chId !== chId);
+      for (const g of S.groups) g.ch = g.ch.filter(x => x !== chId);
+      uSel.delete(chId); ok++;
+    } catch(e) {
+      if (e.code === 'scope') { status('Unsubscribing needs one more permission. Tap Log in with Google and allow managing your YouTube account.'); stop = true; break; }
+      if (e.code === 'auth') { status('Login expired. Log in again, then try again.'); stop = true; break; }
+      fail++;
+    }
+  }
+  S.gAt = Date.now(); saveState(5000); LS.set('subs', subs); LS.set('feed', feed);
+  if (!stop) status(ok ? 'Unsubscribed from ' + ok + ' channel' + (ok === 1 ? '' : 's') + '.' + (fail ? ' ' + fail + ' didn\'t go through.' : '') : fail ? 'That didn\'t go through. Try again in a moment.' : '');
+  renderGroups(); renderClean(); renderAll();
+  if (wasCur && ok) next();
+}
+function renderClean(){
+  const sel = $('#cGroup'), keep = sel.value || 'all';
+  sel.innerHTML = '<option value="all">All channels</option><option value="none">Not in any group</option>' + S.groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : 'all';
+  const q = $('#cq').value.trim().toLowerCase();
+  const inAny = new Set(S.groups.flatMap(g => g.ch)), g = S.groups.find(x => x.id === sel.value);
+  const list = subs.filter(c => (sel.value === 'all' || (sel.value === 'none' ? !inAny.has(c.id) : g && g.ch.includes(c.id))) && (!q || c.title.toLowerCase().includes(q)));
+  $('#clean').innerHTML = list.map(c => `<label><input type="checkbox" data-u="${esc(c.id)}"${uSel.has(c.id) ? ' checked' : ''}>${esc(c.title)}</label>`).join('') || '<span class="sync">No channels here.</span>';
+  renderUnsubBtn();
+}
+let bulkArm = false;
+function renderUnsubBtn(){ const b = $('#bUnsub'); b.disabled = uSel.size === 0; bulkArm = false; b.textContent = uSel.size ? 'Unsubscribe from ' + uSel.size + ' selected' : 'Unsubscribe from selected'; }
+$('#cGroup').addEventListener('change', renderClean);
+$('#cq').addEventListener('input', renderClean);
+$('#clean').addEventListener('change', e => { const cb = e.target.closest('[data-u]'); if (!cb) return; cb.checked ? uSel.add(cb.dataset.u) : uSel.delete(cb.dataset.u); renderUnsubBtn(); });
+$('#bUnsub').addEventListener('click', e => {
+  if (!uSel.size) return;
+  if (!bulkArm) { bulkArm = true; e.target.textContent = 'Tap again to unsubscribe from ' + uSel.size + ' on YouTube'; setTimeout(() => { if (bulkArm) renderUnsubBtn(); }, 5000); return; }
+  bulkArm = false; unsubscribe([...uSel]);
+});
+$('#setup').addEventListener('toggle', () => { if ($('#setup').open) renderClean(); });
+
+/* ---------- Controls ---------- */
+const save = () => LS.set('settings', settings);
+function syncControls(){ for (const k of ['order', 'maxMin', 'glimpse', 'days', 'perCh']) $('#' + k).value = String(settings[k]); $('#cid').value = settings.clientId; $('#key').value = settings.apiKey; }
+$('#order').addEventListener('change', e => { settings.order = e.target.value; save(); renderList(); });
+$('#maxMin').addEventListener('change', e => { settings.maxMin = +e.target.value; save(); renderList(); });
+$('#glimpse').addEventListener('change', e => { settings.glimpse = +e.target.value; glimpseT = 0; save(); });
+$('#days').addEventListener('change', e => { settings.days = +e.target.value; save(); refreshAll(false); });
+$('#perCh').addEventListener('change', e => { settings.perCh = +e.target.value; save(); refreshAll(false); });
+$('#cid').addEventListener('change', e => { settings.clientId = e.target.value.trim(); tokenClient = null; save(); initAuth(); renderOverlay(); });
+$('#key').addEventListener('change', e => { settings.apiKey = e.target.value.trim(); save(); renderAcct(); });
+$('#bRefresh').addEventListener('click', () => canRefresh() ? refreshAll(false) : login());
+$('#bSubs').addEventListener('click', () => tokenOk() ? refreshAll(true) : login());
+$('#bSync').addEventListener('click', () => tokenOk() && syncNote !== 'scope' ? syncNow() : login());
+$('#bLogin').addEventListener('click', login);
+$('#ovB').addEventListener('click', login);
+let resetArm = false;
+$('#bReset').addEventListener('click', e => {
+  if (!resetArm) { resetArm = true; e.target.textContent = 'Tap again to clear this device (synced history stays in your account)'; setTimeout(() => { resetArm = false; e.target.textContent = 'Reset this device'; }, 5000); return; }
+  try { Object.keys(localStorage).filter(k => k.startsWith('stv_')).forEach(k => localStorage.removeItem(k)); } catch(err){}
+  location.reload();
+});
+$('#q').addEventListener('input', renderList);
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; settings.group = b.dataset.g; save(); renderChips(); renderList(); if (current && !playable(current, groupSet())) next(); });
+$('#list').addEventListener('click', e => {
+  const it = e.target.closest('.item'); if (!it) return;
+  const v = lookup.get(it.dataset.id); if (!v || (current && v.id === current.id)) return;
+  const f = feed.find(x => x.id === v.id) || v;
+  play(f, S.pos[v.id] && !S.seen[v.id] ? S.pos[v.id].t : 0);
+});
+$('#list').addEventListener('keydown', e => { if (e.key === 'Enter') { const it = e.target.closest('.item'); if (it) it.click(); } });
+$('#hidWrap').addEventListener('click', e => { const b = e.target.closest('[data-unhide]'); if (!b) return; S.hidden[b.dataset.unhide] = {v: false, at: Date.now()}; saveState(5000); refreshAll(false); renderList(); });
+let hideArm = false;
+let unsubArm = false;
+$('#nowS').addEventListener('click', e => {
+  if (e.target.id === 'unsubCh') {
+    e.preventDefault();
+    if (!unsubArm) { unsubArm = true; e.target.textContent = 'Tap again to unsubscribe from ' + current.ch + ' on YouTube'; setTimeout(() => { unsubArm = false; renderNow(); }, 5000); return; }
+    unsubArm = false; unsubscribe([current.chId]); return;
+  }
+  if (e.target.id !== 'hideCh') return; e.preventDefault();
+  if (!hideArm) { hideArm = true; e.target.textContent = 'Tap again to hide ' + current.ch; setTimeout(() => { hideArm = false; renderNow(); }, 4000); return; }
+  hideArm = false; S.hidden[current.chId] = {v: true, at: Date.now()}; saveState(5000); next();
+});
+$('#toGroup').addEventListener('change', e => {
+  const g = S.groups.find(x => x.id === e.target.value);
+  if (g && current && !g.ch.includes(current.chId)) { g.ch.push(current.chId); S.gAt = Date.now(); saveState(5000); status('Added ' + current.ch + ' to ' + g.name + '.'); renderGroups(); renderNow(); }
+});
+$('#gAdd').addEventListener('click', () => {
+  const n = $('#gName').value.trim(); if (!n) { $('#gName').focus(); return; }
+  S.groups.push({id: 'g' + Date.now().toString(36), name: n.slice(0, 40), ch: []}); S.gAt = Date.now(); saveState(5000);
+  $('#gName').value = ''; renderGroups(); renderChips();
+  const last = $('#groups .grp:last-child'); if (last) { last.open = true; renderChecks(last); }
+});
+$('#gName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#gAdd').click(); } });
+$('#groups').addEventListener('toggle', e => { if (e.target.classList.contains('grp') && e.target.open) renderChecks(e.target); }, true);
+$('#groups').addEventListener('input', e => { if (e.target.classList.contains('gq')) renderChecks(e.target.closest('.grp')); });
+$('#groups').addEventListener('change', e => {
+  if (e.target.classList.contains('gren')) {
+    const box = e.target.closest('.grp'), g = S.groups.find(x => x.id === box.dataset.gid), n = e.target.value.trim();
+    if (g && n) { g.name = n.slice(0, 40); S.gAt = Date.now(); saveState(5000); box.querySelector('summary').textContent = g.name + ' · ' + g.ch.length + ' channel' + (g.ch.length === 1 ? '' : 's'); renderChips(); renderNow(); renderClean(); }
+    return;
+  }
+  const cb = e.target.closest('[data-ch]'); if (!cb) return;
+  const box = cb.closest('.grp'), g = S.groups.find(x => x.id === box.dataset.gid); if (!g) return;
+  g.ch = cb.checked ? [...new Set(g.ch.concat(cb.dataset.ch))] : g.ch.filter(x => x !== cb.dataset.ch);
+  S.gAt = Date.now(); saveState(5000);
+  box.querySelector('summary').textContent = g.name + ' · ' + g.ch.length + ' channel' + (g.ch.length === 1 ? '' : 's');
+  renderChips(); if (settings.group === g.id) renderList();
+});
+let delArm = null;
+$('#groups').addEventListener('click', e => {
+  const b = e.target.closest('.gdel'); if (!b) return;
+  const id = b.closest('.grp').dataset.gid;
+  if (delArm !== id) { delArm = id; b.textContent = 'Tap again to delete this group'; setTimeout(() => { if (delArm === id) { delArm = null; b.textContent = 'Delete group'; } }, 4000); return; }
+  delArm = null; S.groups = S.groups.filter(g => g.id !== id); S.gAt = Date.now(); saveState(5000); renderGroups(); renderChips(); renderList();
+});
+$('#bNext').addEventListener('click', next);
+$('#bBack').addEventListener('click', goBack);
+$('#bPlay').addEventListener('click', () => { if (!ytReady || !current) return; paused ? player.playVideo() : player.pauseVideo(); });
+$('#bMute').addEventListener('click', () => sound(muted));
+$('#sound').addEventListener('click', () => sound(true));
+function full(){ const el = $('#set'); try { if (document.fullscreenElement) document.exitFullscreen(); else { const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => {}); } } catch(e){} }
+$('#bFull').addEventListener('click', full);
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
+  else if (e.key === ' ' && !e.target.closest('button,.item,summary')) { e.preventDefault(); $('#bPlay').click(); }
+  else if (e.key === 'm') sound(muted);
+  else if (e.key === 'f') full();
+});
+
+syncControls(); renderGroups(); renderAll();
+if (tokenOk()) syncNow();
+}
+</script>
+</body>
+</html>
